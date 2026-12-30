@@ -5,7 +5,7 @@ import { auth } from "./firebase"; // Make sure this path is correct and firebas
 import { useAuth } from "./context/GlobalState";
 import Home from "./components/Home";
 import Checkout from "./components/Checkout";
-import Login from "./components/Login";
+import Login from "./components/login";
 import Payment from "./components/Payment";
 import Orders from "./components/Orders";
 import { loadStripe } from "@stripe/stripe-js";
