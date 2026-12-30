@@ -5,7 +5,7 @@ import Logo from "../images/header-logo.png";
 import searchIcon from "../images/icons/searchIcon.png";
 import shoppingCart from "../images/icons/shopping-cart.png";
 import { auth } from "../firebase";
-import "./Header.css";
+import "./header.css";
 
 const Header = () => {
   const { user, basket } = useAuth();
