@@ -1,70 +1,56 @@
-# Getting Started with Create React App
+# Amazon Clone
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An online store front end with sign-in, a shopping basket, and a Stripe test checkout, built with React and Firebase.
 
-## Available Scripts
+> Learning project for practising authentication and payments. Not affiliated with or endorsed by Amazon. Stripe runs in test mode, so do not enter real card details.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Product listing and shopping basket
+- Email and password sign-up and sign-in with Firebase Authentication
+- Checkout form with Stripe Elements in test mode
+- Order history stored per user in Cloud Firestore
+- Payment intent endpoint built with Express on Firebase Cloud Functions
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+React 19, React Router, Context API, Firebase (Authentication, Firestore, Cloud Functions), Express, Stripe
 
-### `npm test`
+## Run locally
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Requires Node.js 22 and, for checkout, the [Firebase CLI](https://firebase.google.com/docs/cli).
 
-### `npm run build`
+```bash
+git clone https://github.com/AbdElRahman-7/Amazon-Clone.git
+cd Amazon-Clone
+npm install --legacy-peer-deps
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+`--legacy-peer-deps` is needed because `react-currency-format` does not list React 19 as a supported version.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Checkout also needs the local payment function. Set `STRIPE_SECRET_KEY` to your own Stripe **test** key in the functions environment, then run:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+cd functions
+npm install
+npm run serve
+```
 
-### `npm run eject`
+Never commit the Stripe secret key.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Project structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```text
+src/
+  components/   Pages and UI: home, checkout, payment, orders, login
+  context/      Global state and basket reducer
+  firebase.js   Firebase client setup
+functions/
+  index.js      Express API that creates Stripe payment intents
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Current limitations
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- The payment total is sent by the browser. A real store must calculate it on the server.
+- The payment API address points to the local Firebase emulator.
