@@ -6,7 +6,7 @@ import {
   signInWithEmailAndPassword,
 } from "firebase/auth";
 import { auth } from "../firebase";
-import './Login.css';
+import './login.css';
 import { useNavigate } from "react-router-dom";
 
 const Login = () => {
