@@ -1,7 +1,7 @@
 import React from "react";
 import homeImg from "../images/home.jpg";
 import Product from "./Product";
-import "./Home.css";
+import "./home.css";
 import shortid from "shortid";
 import ProductImg1 from "../images/products/1.png";
 import ProductImg2 from "../images/products/2.png";
